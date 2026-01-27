@@ -1,23 +1,46 @@
-import { useDispatch, useSelector } from "react-redux";
-import { Empty } from "src/components/Empty";
-import { List } from "src/components/List";
-import { deleteTask, tasksSelector, toggleTask } from "src/store/taskSlice";
+import { useDispatch, useSelector } from 'react-redux'
+import { Empty } from 'src/components/Empty'
+import { List } from 'src/components/List'
+import {
+  deleteTask,
+  taskCompleted,
+  tasksSelector,
+  toggleTask,
+} from 'src/store/taskSlice'
+import { TaskFilter } from './TaskFilter'
 
 export const TaskList = () => {
-  const items = useSelector(tasksSelector);
-  const dispatch = useDispatch();
+  const items = useSelector(tasksSelector)
+  const hideCompleted = useSelector(taskCompleted)
 
-  const handleDelete = (id: Task["id"]) => {
-    dispatch(deleteTask(id));
-  };
+  const dispatch = useDispatch()
 
-  const handleToggle = (id: Task["id"]) => {
-    dispatch(toggleTask(id));
-  };
+  const handleDelete = (id: Task['id']) => {
+    dispatch(deleteTask(id))
+  }
 
-  return items.length > 0 ? (
-    <List items={items} onDelete={handleDelete} onToggle={handleToggle} />
-  ) : (
-    <Empty />
-  );
-};
+  const handleToggle = (id: Task['id']) => {
+    dispatch(toggleTask(id))
+  }
+
+  const filteredItems = hideCompleted
+    ? items.filter((item) => !item.done)
+    : items
+
+  return (
+    <>
+      <TaskFilter />
+      <>
+        {filteredItems.length > 0 ? (
+          <List
+            items={filteredItems}
+            onDelete={handleDelete}
+            onToggle={handleToggle}
+          />
+        ) : (
+          <Empty />
+        )}
+      </>
+    </>
+  )
+}
