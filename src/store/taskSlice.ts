@@ -87,4 +87,8 @@ export const completeCount = (state: RootState) =>
 export const uncompleteCount = (state: RootState) =>
   state.taskList.list.filter((x) => !x.done).length
 
+export const canAddNewTask = (state: RootState) => {
+  return uncompleteCount(state) < 10
+}
+
 export const getNotification = (state: RootState) => state.taskList.notification
